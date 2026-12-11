@@ -20,6 +20,9 @@ ENTRY = (
 def main() -> None:
     assert 1 <= len(ENTRY) <= 199, "entry must be 1-199 characters"
     assert ENTRY.strip(), "entry must not be only whitespace"
+    # Plain-text one-liner gate: single line, no links.
+    assert "\n" not in ENTRY, "entry must be a single line"
+    assert "http" not in ENTRY.lower(), "no links allowed"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
